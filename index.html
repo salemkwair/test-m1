@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المركز المعتمد لصيانة مازدا - خبرة 20 عاماً</title>
+    <style>
+        /* --- الخطوط --- */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        /* --- تصميم أساسي --- */
+        body {
+            font-family: 'Cairo', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        /* --- الهيدر (الجزء العلوي) --- */
+        .hero {
+            /* ----- غيّر 'image-url.jpg' برابط صورة مازدا الخاصة بك ----- */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1617068560032-21c31168f276?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3wzNzEyNjZ8MHwxfGFsbHx8fHx8fHx8fDE3MzIzMTc3NzR8&ixlib=rb-4.0.3&q=80&w=1080');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            min-height: 400px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .hero h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        /* --- زر الحجز --- */
+        .cta-button {
+            display: inline-block;
+            background-color: #d90000; /* لون أحمر مازدا */
+            color: #fff;
+            padding: 12px 30px;
+            text-decoration: none;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: #a30000;
+        }
+
+        /* --- الأقسام (المميزات والخدمات) --- */
+        section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        section h2.section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 40px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* خط تحت العنوان */
+        section h2.section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: #d90000;
+            margin: 10px auto 0;
+        }
+
+        /* --- قسم "لماذا تختارنا؟" --- */
+        #features {
+            background: #fff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        .feature-item h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #d90000;
+            margin-bottom: 15px;
+        }
+
+        /* --- قسم "الخدمات والمشاكل" --- */
+        #services ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            text-align: right;
+        }
+
+        #services li {
+            background: #fff;
+            padding: 20px;
+            border-radius: 8px;
+            border-right: 5px solid #d90000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        #services li strong {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* --- قسم الثقة --- */
+        #trust {
+            background: #333;
+            color: #fff;
+        }
+        
+        #trust p {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+
+        /* --- الجزء الختامي --- */
+        #final-cta {
+            background: #d90000;
+            color: #fff;
+        }
+
+        #final-cta h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+        
+        #final-cta p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- أزرار التواصل --- */
+        .contact-buttons .cta-button {
+            background: #fff;
+            color: #d90000;
+            margin: 0 10px;
+        }
+        
+        .contact-buttons .cta-button:hover {
+            background: #f0f0f0;
+        }
+        
+        .contact-buttons .whatsapp {
+            background-color: #25D366;
+            color: white;
+        }
+        .contact-buttons .whatsapp:hover {
+            background-color: #128C7E;
+        }
+
+
+        /* --- الفوتر (أسفل الصفحة) --- */
+        footer {
+            background: #222;
+            color: #aaa;
+            padding: 30px 0;
+            text-align: center;
+        }
+        
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* --- تصميم متجاوب (للموبايل) --- */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero h2 {
+                font-size: 1.3rem;
+            }
+            section h2.section-title {
+                font-size: 2rem;
+            }
+            .contact-buttons .cta-button {
+                display: block;
+                margin: 10px auto;
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>خبرة 20 عاماً من الوكالة.. بين يديك!</h1>
+        <h2>المركز المعتمد لصيانة مازدا: ثق بخبرائنا، حافظ على سيارتك.</h2>
+        <p>
+            نحن لسنا ورشة عادية. فريقنا قضى أكثر من 20 عاماً كخبراء في وكالة مازدا الرسمية. نعرف سيارتك من الداخل والخارج، ونقدم لك خدمة الصيانة بنفس معايير الجودة التي تثق بها.
+        </p>
+        <a href="#contact" class="cta-button">احجز موعد فحص مجاني الآن</a>
+    </header>
+
+    <main>
+        <section id="features">
+            <div class="container">
+                <h2 class="section-title">لماذا تثق بنا في صيانة سيارتك المازدا؟</h2>
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <h3>خبراء الوكالة</h3>
+                        <p>فريقنا مكون من مهندسين وفنيين بخبرة تزيد عن 20 عاماً في وكالة مازدا. "صنعة وكالة" وبسعر الورشة.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>التخصص الدقيق</h3>
+                        <p>نحن لا نصلح كل شيء، نحن متخصصون في مازدا فقط. من الموديلات القديمة إلى أحدث طرازات SKYACTIV.</p>
+                    </div>
+                    <div class="feature-item">
+                        <h3>حل المشاكل المستعصية</h3>
+                        <p>نعرف المشاكل الشائعة والمخفية التي تواجه ملاك مازدا، ونمتلك الخبرة والأدوات لحلها من المرة الأولى.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="services">
+            <div class="container">
+                <h2 class="section-title">متخصصون في أصعب مشاكل المازدا</h2>
+                <p style="margin-bottom: 30px;">هل تعاني من إحدى هذه المشاكل؟ نحن الحل.</p>
+                <ul>
+                    <li>
+                        <strong>مشاكل الجير (ناقل الحركة):</strong>
+                        هل تلاحظ تأخير في التغيير أو "نتعة"؟ نقوم ببرمجة وإصلاح وصيانة ناقل الحركة ليعود كالجديد.
+                    </li>
+                    <li>
+                        <strong>أعطال محركات (SKYACTIV):</strong>
+                        نعالج مشاكل تراكم الكربون، ضعف العزم، أو الأصوات غير الطبيعية في المحرك بأحدث أجهزة الفحص.
+                    </li>
+                    <li>
+                        <strong>مشاكل نظام التوجيه (الدركسون):</strong>
+                        نعالج مشاكل ثقل الدركسون أو انحرافه المفاجئ (مشكلة شائعة في بعض الموديلات).
+                    </li>
+                    <li>
+                        <strong>أعطال الكهرباء والأنظمة الإلكترونية:</strong>
+                        هل لديك مشاكل في نظام التراكشن (Traction Control) أو حساسات السيارة؟ نملك الخبرة لبرمجتها.
+                    </li>
+                    <li>
+                        <strong>صيانة الفرامل ونظام التعليق:</strong>
+                        نحل مشاكل اهتزاز المصابيح، أصوات نظام التعليق، ونوفر قطع الغيار الأصلية للفرامل.
+                    </li>
+                    <li>
+                        <strong>الصيانة الدورية الشاملة:</strong>
+                        نقدم جميع خدمات الصيانة الدورية حسب جدول الوكالة الرسمي للحفاظ على أداء سيارتك.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="trust">
+            <div class="container">
+                <h2 class="section-title" style="color: #fff;">خبرة الوكالة، بأسعار تنافسية</h2>
+                <p>
+                    هدفنا واضح: أن نكون خيارك الأول والأخير لصيانة سيارتك المازدا. نحن نجمع بين دقة وجودة الوكالة، وبين الأسعار المناسبة والتعامل المباشر. سيارتك في أيد أمينة تعرف قيمتها جيداً.
+                </p>
+            </div>
+        </section>
+
+        <section id="final-cta">
+            <div class="container">
+                <h2>لا تتردد.. سيارتك المازدا تستحق الأفضل!</h2>
+                <p>تواصل معنا اليوم واحصل على فحص مبدئي لمشاكل سيارتك. دع الخبراء يعتنون بها.</p>
+                <div class="contact-buttons" id="contact">
+                    <a href="tel:9665XXXXXXXXX" class="cta-button">اتصل بنا الآن</a>
+                    <a href="https://wa.me/9665XXXXXXXXX" class="cta-button whatsapp">أرسل لنا على واتساب</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><strong>المركز المعتمد لصيانة مازدا</strong></p>
+            <p>📍 العنوان: [اكتب عنوان ورشتك هنا] - [رابط موقعك على خرائط جوجل]</p>
+            <p>🕒 أوقات العمل: [اكتب أوقات العمل هنا، مثلاً: السبت - الخميس من 8 صباحاً إلى 6 مساءً]</p>
+            <p>&copy; 2025 جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
